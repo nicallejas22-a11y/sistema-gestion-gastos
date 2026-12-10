@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="Administra tus gastos e ingresos personales.">
+  <title>MINI-GASTOS | Finanzas personales</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <main id="auth" class="auth-wrap">
+    <section class="auth-visual">
+      <a class="brand brand-light" href="/"><span class="brand-icon">M</span> MINI-GASTOS</a>
+      <div class="visual-copy">
+        <span class="overline">FINANZAS CON MENOS RUIDO</span>
+        <h1>Tu dinero,<br>en perspectiva.</h1>
+        <p>Registra tus movimientos y entiende mejor cada decisión.</p>
+        <div class="visual-card"><small>Un paso a la vez</small><strong>Más claridad.<br>Más tranquilidad.</strong><span>✳</span></div>
+      </div>
+      <small class="visual-foot">Una mirada simple a tus finanzas personales.</small>
+    </section>
+    <section class="auth-side">
+      <div class="auth-card">
+        <a class="brand brand-dark auth-brand" href="/"><span class="brand-icon">M</span> MINI-GASTOS</a>
+        <span id="auth-kicker" class="overline">QUÉ BUENO VERTE</span>
+        <h2 id="auth-title">Bienvenido de vuelta</h2>
+        <p id="auth-description">Ingresa para revisar tus finanzas.</p>
+        <form id="auth-form">
+          <label for="username">Usuario</label>
+          <input id="username" name="usuario" autocomplete="username" maxlength="50" placeholder="Tu nombre de usuario" required>
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+          <button id="auth-submit" class="button button-green" type="submit">Iniciar sesión <span>→</span></button>
+          <p id="auth-error" class="error-text" role="alert"></p>
+        </form>
+        <p class="auth-toggle"><span id="auth-toggle-copy">¿Primera vez aquí?</span> <button id="toggle-auth" class="link-button" type="button">Crear una cuenta</button></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="application" class="application" hidden>
+    <aside class="sidebar">
+      <a class="brand brand-dark" href="#" data-view="resumen"><span class="brand-icon">M</span> MINI-GASTOS</a>
+      <span class="nav-label">ESPACIO PERSONAL</span>
+      <nav aria-label="Secciones">
+        <button class="nav-item active" type="button" data-view="resumen"><span>◫</span> Resumen</button>
+        <button class="nav-item" type="button" data-view="gastos"><span>↗</span> Gastos</button>
+        <button class="nav-item" type="button" data-view="ingresos"><span>↙</span> Ingresos</button>
+        <button class="nav-item" type="button" data-view="categorias"><span>▦</span> Categorías</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="sidebar-tip"><strong>Un hábito que ayuda</strong><br>Registrar tus movimientos seguido te da una imagen más clara.</p>
+        <div class="account-row"><span id="avatar" class="avatar">U</span><span id="account-name">Usuario</span><button id="logout" type="button" class="logout" title="Cerrar sesión">↪</button></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div><span class="overline">TU ESPACIO FINANCIERO</span><h1 id="page-title">Resumen</h1></div>
+        <button id="add-movement" class="button button-green" type="button">＋ <span id="add-label">Nuevo movimiento</span></button>
+      </header>
+
+      <section id="view-resumen" class="view">
+        <div class="welcome-row"><div><h2>Hola, <span id="welcome-name">bienvenido</span></h2><p>Así se ven tus movimientos de este mes.</p></div><label class="month-control"><span>Mes</span><input id="month" type="month"></label></div>
+        <div class="stat-grid">
+          <article class="stat-card stat-balance"><div class="stat-label">Balance del mes <span>↗</span></div><strong id="balance">$0</strong><small>Ingresos menos gastos</small></article>
+          <article class="stat-card"><div class="stat-label">Ingresos <span class="income-mark">↙</span></div><strong id="total-income">$0</strong><small id="income-count">0 ingresos</small></article>
+          <article class="stat-card"><div class="stat-label">Gastos <span class="expense-mark">↗</span></div><strong id="total-expense">$0</strong><small id="expense-count">0 gastos</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Movimientos recientes</h3><p>Actividad de este mes</p></div><button class="link-button" type="button" data-view="gastos">Ver gastos →</button></div><div id="recent" class="movement-list"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h3>Gastos por categoría</h3><p>Distribución mensual</p></div></div><div id="breakdown" class="breakdown"></div></section>
+        </div>
+      </section>
+
+      <section id="view-gastos" class="view" hidden>
+        <div class="section-heading"><div><h2>Tus gastos</h2><p>Consulta, filtra y actualiza tus gastos.</p></div>
+          <div class="filters"><input id="expense-search" type="search" placeholder="Buscar descripción" aria-label="Buscar gasto"><select id="expense-category-filter" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select></div>
+        </div>
+        <section class="panel"><div class="panel-heading"><div><h3>Historial de gastos</h3><p id="expenses-count">0 registros</p></div></div><div id="expenses-list" class="records-list"></div></section>
+      </section>
+
+      <section id="view-ingresos" class="view" hidden>
+        <div class="section-heading"><div><h2>Tus ingresos</h2><p>Registra y ajusta tus ingresos.</p></div></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Historial de ingresos</h3><p id="incomes-count">0 registros</p></div></div><div id="incomes-list" class="records-list"></div></section>
+      </section>
+
+      <section id="view-categorias" class="view" hidden>
+        <div class="section-heading"><div><h2>Categorías</h2><p>Las categorías se comparten para clasificar tus gastos.</p></div><button id="add-category" class="button button-green" type="button">＋ Nueva categoría</button></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Categorías de gasto</h3><p>Asigna una categoría a cada gasto.</p></div></div><div id="categories-list" class="records-list"></div></section>
+      </section>
+    </main>
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <button class="nav-item active" type="button" data-view="resumen"><span>◫</span>Resumen</button>
+      <button class="nav-item" type="button" data-view="gastos"><span>↗</span>Gastos</button>
+      <button class="nav-item" type="button" data-view="ingresos"><span>↙</span>Ingresos</button>
+      <button class="nav-item" type="button" data-view="categorias"><span>▦</span>Categorías</button>
+    </nav>
+  </div>
+
+  <dialog id="movement-dialog" class="dialog">
+    <form id="movement-form">
+      <div class="dialog-heading"><div><span class="overline">NUEVO REGISTRO</span><h2 id="movement-title">Nuevo gasto</h2></div><button class="close-dialog" type="button" aria-label="Cerrar">×</button></div>
+      <input id="record-id" type="hidden">
+      <label id="concept-label" for="concept">Descripción</label><input id="concept" maxlength="250" required placeholder="¿En qué fue el movimiento?">
+      <label for="amount">Valor</label><input id="amount" type="number" step="0.01" min="0.01" required placeholder="0.00">
+      <div id="category-field"><label for="record-category">Categoría</label><select id="record-category" required></select></div>
+      <label for="record-date">Fecha</label><input id="record-date" type="date" required>
+      <button id="save-record" class="button button-green" type="submit">Guardar</button>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="dialog">
+    <form id="category-form">
+      <div class="dialog-heading"><div><span class="overline">ORGANIZA TUS GASTOS</span><h2 id="category-dialog-title">Nueva categoría</h2></div><button class="close-dialog" type="button" aria-label="Cerrar">×</button></div>
+      <input id="category-id" type="hidden">
+      <label for="category-name">Nombre</label><input id="category-name" maxlength="120" required placeholder="Ej. Transporte">
+      <label for="category-description">Descripción <span class="optional">(opcional)</span></label><textarea id="category-description" rows="3" placeholder="¿Qué incluye esta categoría?"></textarea>
+      <button class="button button-green" type="submit">Guardar categoría</button>
+    </form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

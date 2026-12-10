@@ -1,0 +1,17 @@
+{
+  "name": "api-token-jwt",
+  "version": "1.0.0",
+  "description": "Login con usuario y contraseña que genera un token Bearer (JWT) para proteger todas las APIs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
